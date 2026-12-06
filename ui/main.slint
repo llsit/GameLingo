@@ -1,16 +1,22 @@
-import { VerticalBox } from "std-widgets.slint";
+import { Button, VerticalBox } from "std-widgets.slint";
 
 export component MainWindow inherits Window {
-    title: "GameLingo";
+    title: "GameLingo v0.2.3";
     preferred-width: 540px;
     preferred-height: 280px;
+    in-out property <bool> running;
+    in-out property <string> status: "เตรียม Hy-MT2 และ llama-completion แล้วเริ่มเลือกหน้าต่าง";
+    callback start();
+    callback stop();
 
     VerticalBox {
         Text { text: "GameLingo"; font-size: 26px; }
         Text { text: "เครื่องมือแปลเกมภาษาอังกฤษเป็นไทย"; }
         Text {
-            text: "ต้นแบบหน้าต่างควบคุม • รอเชื่อมการจับภาพ OCR และโมเดล";
+            text: root.status;
             wrap: word-wrap;
         }
+        Button { text: "เลือกหน้าต่างเกม"; enabled: !root.running; clicked => { root.start(); } }
+        Button { text: "หยุด"; enabled: root.running; clicked => { root.stop(); } }
     }
 }

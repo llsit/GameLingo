@@ -1,6 +1,8 @@
 /target/
 /models/
 /runtime/
+/gamelingo.exe
+/gamelingo-v*.exe
 *.gguf
 *.db
 *.db-shm
