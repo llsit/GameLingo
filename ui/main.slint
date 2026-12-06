@@ -1,0 +1,16 @@
+import { VerticalBox } from "std-widgets.slint";
+
+export component MainWindow inherits Window {
+    title: "GameLingo";
+    preferred-width: 540px;
+    preferred-height: 280px;
+
+    VerticalBox {
+        Text { text: "GameLingo"; font-size: 26px; }
+        Text { text: "เครื่องมือแปลเกมภาษาอังกฤษเป็นไทย"; }
+        Text {
+            text: "ต้นแบบหน้าต่างควบคุม • รอเชื่อมการจับภาพ OCR และโมเดล";
+            wrap: word-wrap;
+        }
+    }
+}

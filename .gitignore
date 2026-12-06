@@ -1,0 +1,7 @@
+/target/
+/models/
+/runtime/
+*.gguf
+*.db
+*.db-shm
+*.db-wal
